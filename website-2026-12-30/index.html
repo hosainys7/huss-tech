@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="HUSS-TECH — systèmes web sur mesure, création de sites et Automation &amp; AI à Marseille." />
+<link rel="icon" href="data:," />
+<title>HUSS-TECH — Systems, Web, Automation &amp; AI à Marseille</title>
+
+<link rel="preload" as="image" href="/assets/nebula-1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+
+<!-- La scène : fond blanc, poussière de nébuleuse, anneaux,
+     étoiles et شهب qui scintillent en continu, sur tout le site.
+     Plus aucune pierre de fond. -->
+<div class="scene" id="scene" aria-hidden="true">
+  <img class="film" data-film="0" src="/assets/nebula-1.webp" alt="" fetchpriority="high" />
+  <img class="film" data-film="1" src="/assets/nebula-2.webp" alt="" />
+  <img class="film" data-film="2" src="/assets/nebula-3.webp" alt="" />
+  <div class="film-shade"></div>
+  <canvas id="stars"></canvas>
+  <div class="nebula-veil" id="nebulaVeil"></div>
+</div>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topnav">
+  <a class="brand" href="#accueil" aria-label="HUSS-TECH — Accueil">
+    <img src="/assets/logo.png" alt="" />
+    <span><span class="bname">HUSS-TECH</span><span class="bsub">Solutions informatiques</span></span>
+  </a>
+  <nav class="navlinks" aria-label="Navigation principale">
+    <a href="#accueil" data-navkey="accueil">Accueil</a>
+    <span class="has-sub" id="servicesItem">
+      <button type="button" class="nav-link" id="servicesToggle" data-navkey="services"
+        aria-haspopup="true" aria-expanded="false" aria-controls="servicesSub">Services
+        <svg class="chev" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <span class="submenu" id="servicesSub">
+        <a class="all" href="#services">Tous les services</a>
+        <span class="sep" aria-hidden="true"></span>
+        <a class="sub" style="--gem:#e0455f" href="#systemes">Systèmes web sur mesure</a>
+        <a class="sub" style="--gem:#111111" href="#sites">Création de sites web</a>
+        <a class="sub" style="--gem:#9660dc" href="#automatisation">Automatisation &amp; IA</a>
+        <a class="sub" style="--gem:#db951d" href="#maintenance">Suivi mensuel</a>
+      </span>
+    </span>
+    <a href="#apropos" data-navkey="apropos">À propos</a>
+    <a href="#methode" data-navkey="methode">Méthode</a>
+    <a href="#contact" data-navkey="contact">Contact</a>
+  </nav>
+  <span class="gem-wrap"><a class="nav-cta" href="#contact">Parler d’un projet</a></span>
+  <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobileMenu">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu">
+  <a href="#accueil" data-navkey="accueil">Accueil</a>
+  <button type="button" class="mobile-services-toggle" id="mobileServicesToggle"
+    data-navkey="services" aria-expanded="false" aria-controls="mobileServicesSub">
+    <span>Services</span>
+    <svg class="chev" width="14" height="14" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+  <div class="mobile-sub" id="mobileServicesSub">
+    <div class="mobile-sub-inner">
+      <a class="all" href="#services">Tous les services</a>
+      <a class="sub" style="--gem:#e0455f" href="#systemes">Systèmes web sur mesure</a>
+      <a class="sub" style="--gem:#111111" href="#sites">Création de sites web</a>
+      <a class="sub" style="--gem:#9660dc" href="#automatisation">Automatisation &amp; IA</a>
+        <a class="sub" style="--gem:#db951d" href="#maintenance">Suivi mensuel</a>
+    </div>
+  </div>
+  <a href="#apropos" data-navkey="apropos">À propos</a>
+  <a href="#methode" data-navkey="methode">Méthode</a>
+  <a href="#contact" data-navkey="contact">Contact</a>
+  <a class="nav-cta" href="#contact">Parler d’un projet</a>
+</nav>
+
+
+<nav class="rail" aria-label="Chapitres">
+  <a href="#accueil" data-rail="accueil"><span class="r-label">Accueil</span><span class="r-dot"></span></a>
+  <a href="#services" data-rail="services"><span class="r-label">Services</span><span class="r-dot"></span></a>
+  <a href="#probleme" data-rail="probleme"><span class="r-label">Problème</span><span class="r-dot"></span></a>
+  <a href="#apropos" data-rail="apropos"><span class="r-label">À propos</span><span class="r-dot"></span></a>
+  <a href="#methode" data-rail="methode"><span class="r-label">Méthode</span><span class="r-dot"></span></a>
+  <a href="#contact" data-rail="contact"><span class="r-label">Contact</span><span class="r-dot"></span></a>
+  <a href="#finale" data-rail="finale"><span class="r-label">Finale</span><span class="r-dot"></span></a>
+</nav>
+
+<main id="main">
+
+  <!-- accueil -->
+  <section class="hero" id="accueil" data-anchor="hero">
+    <div class="wrap">
+      <article class="panel">
+        <h1>Plus qu’un partenaire <span class="accent">informatique.</span></h1>
+        <p class="lead">Vos clients vous cherchent en ligne, vos informations sont dispersées ou certaines tâches vous prennent trop de temps ? Trouvons ensemble une solution adaptée à votre façon de travailler.</p>
+        <div class="cta-row">
+          <span class="gem-wrap"><a class="btn primary" href="#contact">Discuter de votre besoin →</a></span>
+          <span class="gem-wrap"><a class="btn ghost" href="#services">Voir les services</a></span>
+        </div>
+        <span class="scroll-hint"><span class="track"></span> Faites défiler</span>
+      </article>
+    </div>
+  </section>
+
+  <!-- services -->
+  <section id="services" data-anchor="services">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">Services</p>
+        <h2>On part de votre façon de travailler, <span class="accent">pas d’une solution toute faite.</span></h2>
+        <p class="body">Vous perdez du temps sur des tâches répétitives, des fichiers dispersés et des suivis compliqués&nbsp;?</p>
+        <ul class="service-list">
+          <li><a class="service-item g1" href="#systemes">
+            <span class="s-copy"><span class="s-k">Systems</span><span class="s-t">Systèmes web sur mesure</span></span>
+          </a></li>
+          <li><a class="service-item g2" href="#sites">
+            <span class="s-copy"><span class="s-k">Web</span><span class="s-t">Création de sites web</span></span>
+          </a></li>
+          <li><a class="service-item g3" href="#automatisation">
+            <span class="s-copy"><span class="s-k">Automation &amp; AI</span><span class="s-t">Automatisation &amp; IA</span></span>
+          </a></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- systèmes -->
+  <section class="service-detail" id="systemes" data-anchor="systemes">
+    <div class="wrap">
+      <article class="panel wide" style="--gem:#e0455f">
+        <p class="kicker">Systems</p>
+        <h2>Systèmes web <span class="accent">sur mesure</span></h2>
+        <p class="body">Le papier, les fichiers et les messages éparpillés vous coûtent du temps ? Retrouvez vos ventes, stocks et réservations dans un outil adapté à votre vrai fonctionnement.</p>
+        <ul class="chips"><li>POS</li><li>Inventaire</li><li>Réservation</li></ul>
+        <ul class="formules" aria-label="Nos formules systèmes">
+          <li><span class="f-name">Système simple</span><span class="f-detail"><strong>À partir de 1 500 €.</strong> 1 à 2 modules essentiels — par exemple stock, réservation ou suivi — avec les accès adaptés à chaque utilisateur et une prise en main simple.</span></li>
+          <li><span class="f-name">Système standard</span><span class="f-detail"><strong>À partir de 2 500 €.</strong> 3 à 5 modules connectés entre eux, des tableaux de bord et des rapports de base pour suivre l’activité au même endroit.</span></li>
+          <li><span class="f-name">Module supplémentaire</span><span class="f-detail"><strong>750 € / module.</strong> Des modules supplémentaires ajoutés au fil de votre évolution — le périmètre est défini ensemble selon votre façon de travailler.</span></li>
+        </ul>
+        <div class="detail-grid">
+          <div class="detail-block">
+            <ul class="include-list">
+              <li>Interface web adaptée à votre activité</li>
+              <li>Base de données et accès administrateur</li>
+              <li>Rôles et permissions selon le besoin</li>
+              <li>Tableaux de bord et modules métier</li>
+              <li>Déploiement et mise en service</li>
+              <li>Formation de votre équipe · correction des bugs pendant 30 jours</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h3>Résultat recherché</h3>
+            <p>Moins de fichiers dispersés et de tâches manuelles, avec une vue plus claire sur votre activité au quotidien.</p>
+            <h3 style="margin-top:22px">Comment on travaille ensemble</h3>
+            <p>Vous expliquez comment vous travaillez aujourd’hui. On choisit ensemble les fonctions utiles, puis vous testez le système avant la livraison finale.</p>
+            <p class="note">Exemples de réalisations : ATP POS (vente, stock et atelier) et Beitna (gestion des biens, baux et loyers). Chaque système part d’un besoin réel : les exemples ne sont pas des modules imposés.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="gem-wrap"><a class="btn primary" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20d%E2%80%99un%20syst%C3%A8me%20web%20sur%20mesure%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">Parler du besoin <span class="btn-arrow" aria-hidden="true">→</span></a></span>
+          <span class="gem-wrap"><a class="btn ghost" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20d%E2%80%99un%20syst%C3%A8me%20web%20sur%20mesure%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">Demander un devis</a></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- sites web -->
+  <section class="service-detail" id="sites" data-anchor="sites">
+    <div class="wrap">
+      <article class="panel wide" style="--gem:#111111">
+        <p class="kicker">Web</p>
+        <h2>Création de <span class="accent">sites web</span></h2>
+        <p class="body">Vos clients vous cherchent sur leur téléphone. Votre enseigne sur internet présente vos services clairement et facilite leurs demandes.</p>
+        <ul class="chips"><li>One page</li><li>Site vitrine</li><li>Refonte</li></ul>
+        <ul class="formules" aria-label="Nos formules sites web">
+          <li><span class="f-name">One Page</span><span class="f-detail"><strong>À partir de 500 €.</strong> Une page pour présenter clairement votre activité, vos services et vos coordonnées, avec un moyen de contact simple.</span></li>
+          <li><span class="f-name">Essentiel</span><span class="f-detail"><strong>À partir de 750 €.</strong> Jusqu’à 3 pages pour présenter votre activité et vos services, avec un moyen de contact simple.</span></li>
+          <li><span class="f-name">Plus</span><span class="f-detail"><strong>À partir de 1 000 €.</strong> Jusqu’à 5 pages pour détailler vos services, rassurer vos visiteurs et les guider vers la prise de contact.</span></li>
+          <li><span class="f-name">Sur mesure</span><span class="f-detail"><strong>350 € / page.</strong> Plus de 5 pages, adaptées à votre façon de travailler — pages et fonctions choisies selon votre besoin réel, pas un modèle imposé.</span></li>
+        </ul>
+        <p class="formule-note">Dans chaque formule, la configuration Google est incluse sans frais supplémentaire : Search Console et fiche d’établissement Google, quand elle s’applique à votre activité. Les contenus sont fournis dans un cadre raisonnable, défini ensemble dès le départ — pour rester concentré, décider vite et éviter les allers-retours sans fin.</p>
+        <div class="detail-grid">
+          <div class="detail-block">
+            <ul class="include-list">
+              <li>Design responsive mobile, tablette et ordinateur</li>
+              <li>Structure claire pour vos services et appels à l’action</li>
+              <li>SEO technique de base</li>
+              <li>SSL et mise en ligne</li>
+              <li>Formulaire ou moyen de contact adapté</li>
+              <li>Jusqu’à 5 corrections incluses, dans le périmètre convenu</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h3>Résultat recherché</h3>
+            <p>Un site professionnel qui explique rapidement ce que vous faites et aide le visiteur à passer à l’action. Par exemple, Répare Ton Tel 13 présente plus de 150 modèles et guide la demande de réparation vers WhatsApp.</p>
+            <h3 style="margin-top:22px">Comment on travaille ensemble</h3>
+            <p>On définit ensemble les pages, les contenus et l’objectif du site. Vous voyez l’avancement, vous donnez votre retour et on ajuste avant la mise en ligne.</p>
+            <p class="note">Un mois de suivi est inclus. Découvrez les formules de <a href="#maintenance">maintenance mensuelle</a> pour la suite.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="gem-wrap"><a class="btn primary" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20de%20la%20cr%C3%A9ation%20ou%20de%20la%20refonte%20de%20mon%20site%20web." target="_blank" rel="noopener">Parler du besoin <span class="btn-arrow" aria-hidden="true">→</span></a></span>
+          <span class="gem-wrap"><a class="btn ghost" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20de%20la%20cr%C3%A9ation%20ou%20de%20la%20refonte%20de%20mon%20site%20web." target="_blank" rel="noopener">Demander un devis</a></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- automatisation -->
+  <section class="service-detail" id="automatisation" data-anchor="automatisation">
+    <div class="wrap">
+      <article class="panel wide" style="--gem:#9660dc">
+        <p class="kicker">Automation &amp; AI</p>
+        <h2>Automatisation <span class="accent">&amp; IA</span></h2>
+        <p class="body">Demandes, réponses, devis et rapports prennent votre semaine ? Automatisons les étapes répétitives pour que votre temps revienne au travail que vous seul pouvez faire.</p>
+        <ul class="formules" aria-label="Nos formules Automation &amp; AI">
+          <li><span class="f-name">Essentiel</span><span class="f-detail"><strong>À partir de 300 €.</strong> 1 automatisation simple, jusqu’à 3 étapes, sans choix selon les cas — par exemple recevoir une demande, l’enregistrer dans un tableau et envoyer un email de confirmation.</span></li>
+          <li><span class="f-name">Standard</span><span class="f-detail"><strong>À partir de 550 €.</strong> Jusqu’à 6 étapes : 2 scénarios, ou 1 scénario complexe, ou 2 scénarios simples connectés.</span></li>
+          <li><span class="f-name">Avancée</span><span class="f-detail"><strong>À partir de 700 €.</strong> 3 automatisations reliées entre elles, ou 2 automatisations complexes avec davantage d’étapes — pour suivre un travail complet du début à la fin.</span></li>
+          <li><span class="f-name">Sur mesure</span><span class="f-detail"><strong>Sur devis.</strong> Au-delà de ce cadre, la formule est définie selon la complexité réelle : nombre d’étapes, choix selon les cas, erreurs à gérer, IA ou connexion particulière. Le périmètre exact est fixé ensemble dans le devis, avant de commencer.</span></li>
+        </ul>
+        <p class="formule-note">Une étape, c’est une action : recevoir une demande, l’enregistrer, envoyer un message. La formule dépend donc du nombre d’automatisations, du nombre d’étapes et de leur complexité — pas seulement du nom du travail à automatiser. Après la mise en production, HUSS-TECH assure la surveillance et le suivi selon la formule définie ensemble.</p>
+        <div class="detail-grid">
+          <div class="detail-block">
+            <ul class="include-list">
+              <li>Analyse du processus actuel</li>
+              <li>Connexion des outils concernés</li>
+              <li>Construction de l’automatisation</li>
+              <li>Tests sur des cas réels</li>
+              <li>Mise en production</li>
+              <li>Documentation, surveillance et suivi assurés par HUSS-TECH</li>
+            </ul>
+          </div>
+          <div class="detail-block">
+            <h3>Résultat recherché</h3>
+            <p>Moins de copier-coller, moins d’oublis et plus de temps consacré au travail qui demande réellement votre attention. Par exemple : recueillir les demandes de devis, les organiser et préparer une réponse à valider.</p>
+            <h3 style="margin-top:22px">Comment on travaille ensemble</h3>
+            <p>On repère ensemble les étapes répétitives. Vous validez le fonctionnement, puis l’automatisation est testée avec votre manière de travailler avant sa mise en production.</p>
+            <p class="note">Quand c’est possible, les comptes des services externes restent au nom du client afin qu’il garde la maîtrise de ses outils.</p>
+          </div>
+        </div>
+        <div class="cta-row">
+          <span class="gem-wrap"><a class="btn primary" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20de%20mon%20besoin%20en%20Automation%20%26%20AI%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">Parler du besoin <span class="btn-arrow" aria-hidden="true">→</span></a></span>
+          <span class="gem-wrap"><a class="btn ghost" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20de%20mon%20besoin%20en%20Automation%20%26%20AI%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">Demander un devis</a></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+
+  <!-- suivi mensuel -->
+  <section id="maintenance" data-anchor="maintenance">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">Suivi mensuel</p>
+        <h2>Vos outils suivis, <span class="accent">chaque mois.</span></h2>
+        <p class="body">Contrôles réguliers, mises à jour, sauvegardes et petites corrections. Un rapport clair vous indique ce qui a été fait.</p>
+        <ul class="formules" aria-label="Formules de maintenance mensuelle">
+          <li><span class="f-name">Site web Essentiel</span><span class="f-detail"><strong>19 à 25 € / mois.</strong> La tranquillité pour un site vitrine.</span></li>
+          <li><span class="f-name">Site web Business</span><span class="f-detail"><strong>29 à 35 € / mois.</strong> Un suivi actif pour un site important pour votre activité.</span></li>
+          <li><span class="f-name">Système</span><span class="f-detail"><strong>30 € / mois.</strong> Suivi léger.</span></li>
+          <li><span class="f-name">Automatisation</span><span class="f-detail"><strong>19 à 50 € / mois.</strong> Surveillance et suivi des flux.</span></li>
+        </ul>
+        <p class="formule-note">Un mois de suivi inclus dans chaque formule. La première période de six mois qui suit et ses modalités sont précisées dans le devis.</p>
+        <div class="cta-row"><span class="gem-wrap"><a class="btn primary" href="#contact">Parler du suivi →</a></span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- partir du problème -->
+  <section id="probleme" data-anchor="probleme">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">Partir du problème</p>
+        <h2>Pas besoin de choisir la technologie avant de savoir <span class="accent">ce qu’elle doit résoudre.</span></h2>
+        <p class="body">Un besoin peut être réglé par un site, un système interne ou une automatisation. On regarde d’abord votre situation, puis on choisit la solution la plus simple qui apporte un vrai gain.</p>
+        <p class="lead">Trois services, un seul objectif : simplifier votre travail.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- à propos -->
+  <section id="apropos" data-anchor="apropos">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">À propos</p>
+        <h2>L’harmonie au cœur <span class="accent">de notre démarche.</span></h2>
+        <p class="body">L’harmonie des planètes en orbite a inspiré l’identité de HUSS-TECH. Comme des éléments différents qui évoluent ensemble autour d’un même centre, nos solutions sont pensées pour s’intégrer naturellement à votre activité et à votre façon de travailler.</p>
+        <p class="body">Nous aidons les petites entreprises à être trouvées, à gagner du temps et à travailler plus calmement. La collaboration est au cœur de notre démarche : nous apprenons comment votre activité fonctionne réellement, construisons avec vous et vous accompagnons après la mise en service. Basés à Marseille, nous travaillons à distance dans toute la France.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- méthode -->
+  <section id="methode" data-anchor="methode">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">Méthode</p>
+        <h2>Vous restez impliqué <span class="accent">du début à la fin.</span></h2>
+        <p class="body">On avance par étapes simples, avec votre retour au bon moment, pour éviter les surprises à la livraison.</p>
+        <ol class="steps">
+          <li><span class="sname">Vous expliquez</span><span class="sdesc">On part de votre activité, du problème actuel et du résultat que vous voulez obtenir.</span></li>
+          <li><span class="sname">On cadre ensemble</span><span class="sdesc">L’échange initial est gratuit. On fixe les priorités, le périmètre, le délai et le devis avant de construire : 50 % à la commande et 50 % à la livraison.</span></li>
+          <li><span class="sname">On construit</span><span class="sdesc">Le projet avance sur le périmètre validé, sans complexité ajoutée pour rien.</span></li>
+          <li><span class="sname">Vous testez, on ajuste</span><span class="sdesc">Vous voyez le résultat, donnez votre retour et les ajustements prévus sont intégrés.</span></li>
+          <li><span class="sname">On livre et on vous accompagne</span><span class="sdesc">Vous récupérez les accès et livrables. Nous définissons le suivi adapté et restons disponibles pour faire évoluer vos outils.</span></li>
+        </ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- contact -->
+  <section id="contact" data-anchor="contact">
+    <div class="wrap">
+      <article class="panel wide">
+        <div class="contact-grid">
+          <div>
+            <p class="kicker">Contact</p>
+            <h2>Parlez du problème. On trouvera la bonne <span class="accent">solution ensemble.</span></h2>
+            <p class="body">Vous n’avez pas besoin de savoir s’il vous faut un site, un système ou une automatisation. Expliquez ce qui vous prend du temps, ce qui bloque ou ce que vous voulez améliorer. Une première réponse est généralement envoyée sous 24 heures.</p>
+            <div class="cta-row">
+              <span class="gem-wrap"><a class="btn primary" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20discuter%20d%E2%80%99un%20besoin%20informatique%20pour%20mon%20activit%C3%A9." target="_blank" rel="noopener">WhatsApp</a></span>
+              <span class="gem-wrap"><a class="btn ghost" href="mailto:contact@huss-tech.fr">Envoyer un email</a></span>
+            </div>
+          </div>
+          <div>
+            <ul class="info-list">
+              <li><span class="i-k">Téléphone</span><a class="i-v" href="tel:+33773148264">+33 7 73 14 82 64</a></li>
+              <li><span class="i-k">Email</span><a class="i-v" href="mailto:contact@huss-tech.fr">contact@huss-tech.fr</a></li>
+              <li><span class="i-k">Suivi</span><span class="i-v">Messages à tout moment · traitement 09:00–21:00</span></li>
+            </ul>
+            <a class="detail-link" href="#services">Revoir les services ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" data-anchor="faq">
+    <div class="wrap">
+      <article class="panel wide">
+        <p class="kicker">FAQ</p>
+        <h2>Avant de <span class="accent">démarrer</span></h2>
+        <div class="faq">
+          <details><summary>Je ne sais pas exactement de quelle solution j’ai besoin. C’est un problème ?</summary><p>Non. Vous pouvez simplement expliquer votre activité, ce qui vous fait perdre du temps ou ce que vous voulez améliorer. Le choix entre site, système, automatisation ou autre solution se fait ensuite avec vous.</p></details>
+          <details><summary>Quels types de systèmes développez-vous ?</summary><p>Des systèmes web adaptés au fonctionnement du client : vente/POS, gestion de stock, réservation, tableaux de bord ou autres outils internes. Les fonctions sont choisies selon le besoin réel, pas à partir d’un modèle imposé.</p></details>
+          <details><summary>Comment le prix d’un projet est-il défini ?</summary><p>Chaque formule décrit ce qu’elle comprend. Avant de commencer, le besoin et le périmètre sont clarifiés ensemble, puis un devis confirme ce qui sera réalisé et le prix correspondant — sans surprise en cours de route.</p></details>
+          <details><summary>Le SEO est-il inclus dans les sites web ?</summary><p>Un SEO technique de base est prévu : structure claire des pages, titres et descriptions adaptés, expérience mobile et préparation technique raisonnable pour les moteurs de recherche. Aucun classement précis sur Google n’est garanti.</p></details>
+          <details><summary>Comment se passent les modifications du projet ?</summary><p>Vous testez le résultat avant la validation finale. Jusqu’à 5 corrections sont incluses, dans le périmètre convenu. Une nouvelle fonctionnalité ou un changement important de périmètre est traité séparément.</p></details>
+          <details><summary>Proposez-vous une maintenance après livraison ?</summary><p>Oui. Un mois de suivi est inclus dans chaque formule. Ensuite, les modalités de la première période de six mois et le tarif mensuel sont précisés dans le devis. Les nouvelles fonctionnalités font l’objet d’un périmètre distinct.</p></details>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- finale : la même galaxie continue, sans jamais se reformer -->
+  <section class="finale" id="finale" data-anchor="finale">
+    <div class="wrap">
+      <article class="panel wide center">
+        <p class="kicker">Empower More Harmony</p>
+        <h2>On met votre activité <span class="accent">au centre&nbsp;?</span></h2>
+        <div class="cta-row">
+          <span class="gem-wrap"><a class="btn primary" href="#contact">Parler d’un projet</a></span>
+          <span class="gem-wrap"><a class="btn ghost" href="https://wa.me/33773148264?text=Bonjour%2C%20je%20voudrais%20avoir%20des%20informations%20sur%20vos%20services." target="_blank" rel="noopener">WhatsApp</a></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand">
+        <p><strong>HUSS-TECH</strong>Solutions informatiques — Systems · Web · Automation &amp; AI.</p>
+      </div>
+      <nav class="f-col" aria-label="Services">
+        <h3>Services</h3>
+        <a href="#systemes">Systèmes web sur mesure</a>
+        <a href="#sites">Création de sites web</a>
+        <a href="#automatisation">Automatisation &amp; IA</a>
+        <a href="#maintenance">Maintenance mensuelle</a>
+      </nav>
+      <nav class="f-col" aria-label="Navigation">
+        <h3>Navigation</h3>
+        <a href="#accueil">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#methode">Méthode</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+    <div class="f-bottom">
+      <p class="foot">© 2026 HUSS-TECH · huss-tech.fr</p>
+      <p class="foot">Empower More Harmony</p>
+    </div>
+  </div>
+</footer>
+
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
